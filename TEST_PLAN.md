@@ -2,6 +2,10 @@
 
 ## Current workflow
 
+- Try adding or renaming a node to an existing ID using different capitalization. Cancel to keep the data unchanged, then confirm to allow the duplicate. If there is no numbered invoice history, try entering an existing unnumbered invoice name with different capitalization. It should be rejected. Simulated checks passed for duplicates, automatic numbering, and reuse of the Active invoice.
+
+- Type or paste `hut-002-a` in Add Node and in an editable Node ID cell. Verify it becomes `HUT-002-A` immediately and stays uppercase after saving and refreshing. Simulated checks passed for live conversion, selection, and both save paths.
+
 Open `index.html` in a browser profile with a fresh set of Worq records and use sample data.
 
 | Action | Expected result |
@@ -13,7 +17,7 @@ Open `index.html` in a browser profile with a fresh set of Worq records and use 
 | Click Complete with no Active invoice and cancel the prompt. | The node keeps its previous status and no invoice is created. |
 | Click Complete again, try a blank name, then enter SG-150. | Worq asks again for the blank name, then records today's completion date and assigns the node to Active SG-150. |
 | Complete a second node while SG-150 is Active. | It joins SG-150 without a prompt. Reopening it through the Work Status cell clears its completion date and assignment. |
-| Mark SG-150 Sent and complete the third node. | Worq suggests SG-151. An existing name is rejected. Accepting SG-151 assigns the third node to the new Active invoice. |
+| Mark SG-150 Sent and complete the third node. | Worq creates SG-151 and assigns the third node automatically. |
 | Mark SG-150 Paid. | SG-150 retains its assigned node, edits remain locked, and SG-151 stays Active. |
 | Click a node’s footage, enter a decimal, and press Enter. Try a negative edit, then a valid edit canceled with Escape. | Only the first edit is saved. |
 | Refresh the page. | Nodes, edited values, invoice statuses, assignments, and counts are restored. |
@@ -40,9 +44,9 @@ Simulated JavaScript checks passed for form defaults, invalid ID and negative fo
 
 ## Removing a node
 
-- Click Remove on a sample row and cancel. Confirm the row remains. Repeat and confirm removal, then refresh and check that the row stays gone.
+- Click × before a sample node ID and cancel. Confirm the row remains. Repeat and confirm removal, then refresh and check that the row stays gone.
 - Remove the only node on a sample Active invoice. Total Nodes, Completed Nodes, the invoice’s node count, and Ready to Invoice should update. The invoice remains Active.
-- Confirm that rows on Sent and Paid invoices have no Remove button.
+- Confirm that tracker rows on Sent and Paid invoices have no × beside their ID.
 - Simulated checks passed for these cases and for removing the correct row when two nodes share an ID. Live browser verification is pending.
 
 ## Deleting an invoice
@@ -50,6 +54,26 @@ Simulated JavaScript checks passed for form defaults, invalid ID and negative fo
 - Use a sample invoice. Cancel deletion and confirm its nodes stay assigned. Confirm deletion, refresh, and verify the invoice stays deleted while its nodes remain Completed with their original dates.
 - Use **Assign Invoice** on a detached node. Verify it joins the Active invoice or prompts for a new one, and that Ready to Invoice updates.
 - Simulated checks passed for Active, Sent, and Paid invoices, cancellation, reassignment, and storage. Live browser verification is pending.
+
+## Work and invoice views
+
+- Check the desktop 75/25 layout and verify that the charts stack below the tracker on narrow screens. Change the table filter and confirm the Node Status donut still counts all nodes. Mark an invoice Sent and then Paid and confirm the amount moves between bars. Simulated data checks passed. Safari layout verification is pending.
+- On the Invoices tab, verify the three totals stack above the chart in the sidebar. At a narrow width, confirm the sidebar follows the invoice details.
+
+- Check the refreshed interface in light and dark Safari. At a narrow width, confirm the tabs and Add Node button remain visible and the table scrolls within its own area.
+- After the visual refresh, HTML IDs and accessibility references resolved. Simulated checks passed for filtering, billing summaries, editing, invoice actions, removal, persistence, and Undo. Safari layout verification is pending.
+
+- Check that the two main tabs span the page and that the selected tab joins its panel at desktop and narrow widths.
+- Add or edit a sample node, switch tabs, and click Undo. Confirm only the latest data change is reversed. Undo a sample invoice deletion and refresh to verify its node assignments were restored. The undo action itself should be unavailable after a refresh.
+- Simulated Undo checks passed for adds, edits, deletions, invoice transitions, and storage. Safari layout verification is pending.
+
+- Verify the Active Invoice appears above Invoice History with its total, node breakdown, and Mark Sent action. Mark it Sent and check that it moves into history and offers Mark Paid.
+
+- Add and edit a Date Assigned value with the native date picker. Verify the table displays MM/DD/YY before and after refresh.
+- Create a Not Started, In Progress, and Completed node. Check Total Nodes, Nodes on Hand, and Nodes Completed before and after marking an invoice Sent.
+- Verify totals as an invoice moves from Active to Sent to Paid. An older invoice without a sent date should contribute to Total Billed and be excluded from Sent This Month.
+- In the Invoices tab, expand Nodes and click × before a node ID. Cancel once, then confirm. The node should keep its completion date, appear in Nodes on Hand, and offer Assign Invoice. Totals should update and the breakdown should stay open.
+- Simulated checks passed for tabs, filters, date formatting, totals, detaching and reassigning availability, and invoices with unknown sent dates. Native Safari controls and layout are pending a browser walkthrough.
 
 ## Historical Add Node checks
 

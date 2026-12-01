@@ -56,4 +56,20 @@
 - **Sanzebastian’s contribution.** Requested a way to delete an invoice when needed.
 - **Codex’s assistance.** Added confirmation and kept completed nodes available for reassignment. Simulated deletion in all three invoice states.
 
+## Work Overview and Invoices views
+
+- **Sanzebastian’s contribution.** Specified the date format, calendar placement, three tracker views, invoice breakdown and removal, and payment summaries.
+- **Codex’s assistance.** Implemented the views and tested the workflow. Recorded dates when invoices are marked Sent and excluded invoices with unknown dates from the monthly figure.
+- Sanzebastian identified the crowded invoice breakdown. Codex replaced the removal text with a × and kept an accessible name and tooltip.
+- Sanzebastian requested the same placement across views. Codex placed the × beside each removable node ID and tested both actions.
+- Sanzebastian flagged the invoice page flow. Codex moved the current invoice above history and tested the transition after sending.
+- Sanzebastian requested the × before each removable node ID. Codex updated both views and checked the confirmation flows.
+- Sanzebastian requested Undo and larger tabs. Codex implemented and tested a single-step snapshot of nodes and invoices and styled the tabs to connect to their panels.
+- Sanzebastian requested a visual refresh with the existing logic preserved. Codex updated HTML and CSS and reran the simulated workflow checks.
+- Sanzebastian chose a 75/25 dashboard layout and approved the first two charts. Codex built the charts from existing node and invoice data and ran simulated checks.
+- Sanzebastian requested grouping the invoice totals and chart on the right. Codex adjusted the markup and sidebar styling.
+- Sanzebastian requested automatic uppercase for node IDs. Codex added live conversion and verified that both entry paths save uppercase.
+
+- Sanzebastian requested a duplicate-node confirmation and automatic invoice numbering. Codex added both and checked case-insensitive matching and numbered history.
+
 For future entries, record what Sanzebastian contributed, what the AI proposed or generated, any suggestion that required correction, and what was learned. Record corrections when they occur.

@@ -10,73 +10,145 @@
 
 <body>
     <header>
-        <h1>Worq.</h1>
-        <p>Contractor Work Management</p>
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">W</span>
+            <h1>Worq<span>.</span></h1>
+            <p>Contractor Work Management</p>
+        </div>
     </header>
 
     <main>
-        <section class="summary">
-            <h2>Work Overview</h2>
+        <div class="undo-bar">
+            <button id="undoButton" class="secondary" type="button" disabled>Undo</button>
+            <span id="undoStatus" role="status">Nothing to undo</span>
+        </div>
+        <p id="storageStatus" role="alert" hidden></p>
+        <nav class="view-switch main-tabs" aria-label="Worq views">
+            <button id="workViewButton" type="button" aria-controls="workView" aria-pressed="true">Work Overview</button>
+            <button id="invoiceViewButton" type="button" aria-controls="invoiceView" aria-pressed="false">Invoices</button>
+        </nav>
 
-            <div class="stats">
-                <div>
-                    <h3>Total Nodes</h3>
-                    <p id="totalNodes">0</p>
-                </div>
+        <div id="workView" class="view-panel">
+            <h2 class="view-heading">Work Overview</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-data">
+                    <section class="summary">
+                        <div class="stats">
+                            <div class="ready-total">
+                                <h3>Ready to Bill</h3>
+                                <p id="readyToInvoice">$0.00</p>
+                            </div>
+                            <div class="pending-total">
+                                <h3>Pending Payment</h3>
+                                <p id="pendingPayment">$0.00</p>
+                            </div>
+                        </div>
+                    </section>
 
-                <div>
-                    <h3>Completed Nodes</h3>
-                    <p id="completedNodes">0</p>
-                </div>
+                    <section class="work-tracker">
+                        <div class="section-heading">
+                            <h2 id="trackerHeading">Work Tracker</h2>
+                            <button id="addNodeBtn" type="button">+ Add Node</button>
+                        </div>
+                        <div class="view-switch node-filters" aria-label="Filter nodes" role="group">
+                            <button type="button" data-filter="all" aria-pressed="true">Total Nodes (<span id="totalNodes">0</span>)</button>
+                            <button type="button" data-filter="on-hand" aria-pressed="false">Nodes on Hand (<span id="nodesOnHand">0</span>)</button>
+                            <button type="button" data-filter="completed" aria-pressed="false">Nodes Completed (<span id="completedNodes">0</span>)</button>
+                        </div>
 
-                <div>
-                    <h3>Ready to Invoice</h3>
-                    <p id="readyToInvoice">$0.00</p>
+                        <div class="table-scroll" role="region" aria-labelledby="trackerHeading" tabindex="0">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Node ID</th>
+                                        <th>Date Assigned</th>
+                                        <th>Date Completed</th>
+                                        <th>Hours</th>
+                                        <th>Footage</th>
+                                        <th>Work Status</th>
+                                        <th>Billing Type</th>
+                                        <th>Value</th>
+                                        <th>Invoice</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="nodeTable">
+                                    <!-- JavaScript will add rows here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
                 </div>
+                <aside class="chart-card" aria-labelledby="nodeChartHeading">
+                    <h3 id="nodeChartHeading">Node Status</h3>
+                    <div id="nodeDonut" class="node-donut" aria-hidden="true">
+                        <div class="donut-center"><strong id="nodeDonutTotal">0</strong><span>Total nodes</span></div>
+                    </div>
+                    <ul class="chart-legend">
+                        <li class="series-1"><span>Not Started</span><strong id="chartNotStarted">0</strong></li>
+                        <li class="series-2"><span>In Progress</span><strong id="chartInProgress">0</strong></li>
+                        <li class="series-3"><span>Completed</span><strong id="chartCompleted">0</strong></li>
+                    </ul>
+                </aside>
             </div>
-        </section>
+        </div>
 
-        <section class="work-tracker">
-            <h2>Work Tracker</h2>
-            <p id="storageStatus" role="alert" hidden></p>
-            <button id="addNodeBtn" type="button">+ Add Node</button>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Node ID</th>
-                        <th>Date Received</th>
-                        <th>Date Completed</th>
-                        <th>Hours</th>
-                        <th>Footage</th>
-                        <th>Work Status</th>
-                        <th>Billing Type</th>
-                        <th>Value</th>
-                        <th>Invoice</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody id="nodeTable">
-                    <!-- JavaScript will add rows here -->
-                </tbody>
-            </table>
-        </section>
-
-        <section class="work-tracker invoices">
-            <h2>Invoices</h2>
-            <p id="invoiceStatus" role="status"></p>
-            <table>
-                <thead>
-                    <tr><th>Invoice</th><th>Status</th><th>Nodes</th><th>Actions</th></tr>
-                </thead>
-                <tbody id="invoiceTable"></tbody>
-            </table>
+        <section id="invoiceView" class="view-panel" hidden>
+            <h2 class="view-heading">Invoices</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-data">
+                    <section class="work-tracker invoices" aria-labelledby="activeInvoiceHeading">
+                        <h3 id="activeInvoiceHeading">Active Invoice</h3>
+                        <div id="activeInvoice"></div>
+                    </section>
+                    <div class="work-tracker invoices">
+                        <h3 id="invoiceHistoryHeading">Invoice History</h3>
+                        <p id="emptyInvoiceHistory" hidden>Sent and paid invoices will appear here.</p>
+                        <div class="table-scroll" role="region" aria-labelledby="invoiceHistoryHeading" tabindex="0">
+                            <table id="invoiceHistoryTable">
+                                <thead>
+                                    <tr><th>Invoice</th><th>Status</th><th>Date Sent</th><th>Total</th><th>Nodes</th><th>Actions</th></tr>
+                                </thead>
+                                <tbody id="invoiceTable"></tbody>
+                            </table>
+                        </div>
+                        <p id="unknownSentDates" hidden>Older invoices without a sent date are excluded from Sent This Month.</p>
+                    </div>
+                </div>
+                <aside class="invoice-sidebar" aria-label="Invoice summaries">
+                    <div class="stats">
+                        <div><h3>Total Worth on Hand</h3><p id="onHandValue">$0.00</p></div>
+                        <div><h3>Total Billed</h3><p id="billedValue">$0.00</p></div>
+                        <div><h3>Sent This Month</h3><p id="sentThisMonth">$0.00</p></div>
+                    </div>
+                    <section class="chart-card" aria-labelledby="invoiceChartHeading">
+                        <h3 id="invoiceChartHeading">Invoice Value by Status</h3>
+                        <ul class="invoice-bars">
+                            <li class="series-1">
+                                <span>Active</span><strong id="chartActiveAmount">$0.00</strong>
+                                <div class="bar-track" aria-hidden="true"><div id="chartActiveBar"></div></div>
+                            </li>
+                            <li class="series-2">
+                                <span>Sent</span><strong id="chartSentAmount">$0.00</strong>
+                                <div class="bar-track" aria-hidden="true"><div id="chartSentBar"></div></div>
+                            </li>
+                            <li class="series-3">
+                                <span>Paid</span><strong id="chartPaidAmount">$0.00</strong>
+                                <div class="bar-track" aria-hidden="true"><div id="chartPaidBar"></div></div>
+                            </li>
+                        </ul>
+                    </section>
+                </aside>
+            </div>
         </section>
 
         <dialog id="nodeDialog" aria-labelledby="nodeFormTitle">
             <form id="nodeForm">
                 <h2 id="nodeFormTitle">Add Node</h2>
+
+                <label for="dateReceived">Date Assigned</label>
+                <input id="dateReceived" type="date" required>
 
                 <label for="nodeId">Node ID</label>
                 <input id="nodeId" required>
@@ -93,9 +165,6 @@
                     <label for="footage">Footage (ft)</label>
                     <input id="footage" type="number" min="0" step="any" required>
                 </div>
-
-                <label for="dateReceived">Date Received</label>
-                <input id="dateReceived" type="date" required>
 
                 <div class="actions">
                     <button type="submit">Save Node</button>

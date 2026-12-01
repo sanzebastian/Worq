@@ -49,7 +49,7 @@
 
 - `index.html` defines the page structure, three Work Overview cards, and a node tracking table with an Actions column.
 - `style.css` styles the page, cards, button, and table. The cards stack on smaller screens.
-- Add Node collects node ID, footage, type of work, and date received. Click a node value to edit it in place. Completing a node assigns it to the Active invoice or prompts for a new invoice name.
+- Add Node collects node ID, footage, type of work, and date received. Click a node value to edit it in place. Completing a node assigns it to the Active invoice or creates the next numbered invoice. With no numbered history, Worq prompts for a unique name.
 - The GitHub repository is established.
 - Both preliminary college project submissions received 100/100.
 - Sanzebastian verified the basic Add Node flow in a browser. See `TEST_PLAN.md` for the cases and results.
@@ -62,7 +62,7 @@
 3. Add node records through a form and edit their values in place. Implemented.
 4. Manage work status and Active, Sent, and Paid invoices. Implemented.
 
-Next, verify billing and the Active invoice total in Safari, then implement CSV import and export.
+Next, verify both views, invoice totals, and node reassignment in Safari, then implement CSV import and export.
 
 5. Calculate each node’s value by work type. Implemented.
 6. Update the overview cards, including the Active invoice total. Implemented.

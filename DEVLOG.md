@@ -66,3 +66,20 @@
 
 - Added confirmed deletion for Active, Sent, and Paid invoices. Their nodes stay Completed and become unassigned. The Assign Invoice action lets those nodes join an Active invoice while keeping their original completion dates.
 - Simulated checks passed. Next, verify invoice deletion and reassignment in Safari using sample records.
+
+## Work Overview and Invoices views
+
+- Split Work Overview and Invoices into tabs. Added three node filters, two colored billing figures, and three invoice summaries.
+- Moved Date Assigned to the top of Add Node. Tables format stored dates as MM/DD/YY.
+- Added expandable invoice breakdowns and confirmed removal from any invoice while preserving node completion. Recorded sent dates for invoices marked Sent from this version. Older records keep their unknown sent dates.
+- Simulated checks passed. Next, verify the new views in Safari before adding CSV support.
+- Replaced the invoice node removal label with a compact × at Sanzebastian’s request. The confirmation flow passed simulated checks. Verify its appearance in Safari during the next walkthrough.
+- Moved both removal controls beside their node IDs. Simulated checks confirmed that inline editing preserves the × and that both confirmation flows still work. Check the placement in Safari next.
+- Separated Active Invoice from Invoice History after Sanzebastian flagged the page flow. Simulated checks passed for moving an invoice into history after sending. Verify the layout in Safari next.
+- Moved × before the node ID in the tracker and invoice breakdowns at Sanzebastian’s request. Simulated checks passed. Verify placement in Safari next.
+- Added single-step Undo and wider tabs that connect to the visible panel. Simulated checks passed for restoring records and saving the restored state. Verify the tab layout and Undo in Safari next.
+- Refreshed the interface with light and dark colors, clearer typography, connected tabs, and scrollable tables. JavaScript was untouched. Simulated workflow checks passed. Next, check the layout in Safari before starting CSV export.
+- Added a Node Status donut and Invoice Value by Status bars beside the existing information. Simulated checks passed for empty data, filters, and status changes. Next, check the desktop and narrow layouts in Safari.
+- Moved the three invoice totals above the status chart in the right sidebar. The left column now starts with the active invoice and history. Verify placement in Safari next.
+- Added automatic uppercase for new and edited node IDs at Sanzebastian’s request. Simulated checks passed. Next, verify typing and pasting in Safari.
+- Added duplicate node confirmation and automatic invoice numbering. Simulated checks passed. Next, verify both workflows in Safari.

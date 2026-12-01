@@ -14,8 +14,10 @@ Worq is a COSC 1337 web application for independent HFC contractors. It tracks n
 | Implemented, browser check pending | Remove individual unlocked nodes after confirmation. |
 | Implemented, browser check pending | Delete an invoice after confirmation while preserving its nodes and completion dates for reassignment. |
 | Implemented, browser check pending | Edit nonnegative decimal Hours and Footage on any unlocked row, regardless of work type. |
-| Implemented, browser check pending | Assign completed nodes to the one Active invoice. If none exists, prompt for a unique name and suggest the next number when possible. Cancel keeps the node unchanged. Invoices move from Active to Sent to Paid. |
-| Implemented, browser check pending | Calculate each row’s value using the selected work type. Sum the rounded values of completed nodes on the Active invoice for Ready to Invoice. |
+| Implemented, browser check pending | Assign completed nodes to the one Active invoice. If none exists, automatically create the next numbered invoice or prompt for a unique name when there is no numbered history. Cancel keeps the node unchanged. Invoices move from Active to Sent to Paid. |
+| Implemented, browser check pending | Calculate each row’s value using the selected work type. Show Ready to Bill for completed unsent nodes and Pending Payment for Sent invoices. |
+| Implemented, browser check pending | Filter the work tracker by Total Nodes, Nodes on Hand, or Nodes Completed. Display table dates as MM/DD/YY and use a native Date Assigned picker. |
+| Implemented, browser check pending | Show invoice history and financial summaries in a separate view. Expand invoice rows to see or detach individual nodes. |
 | Implemented, browser check pending | Save nodes, invoices, and assignments in browser storage. |
 | Planned | Import and export CSV data. |
 | Planned | Expand the invoice tracker for Friday billing and export. |

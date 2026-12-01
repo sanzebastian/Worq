@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worq | Work Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Worq.</h1>
+        <p>Contractor Work Management</p>
+    </header>
+
+    <main>
+        <section class="summary">
+            <h2>Work Overview</h2>
+
+            <div class="stats">
+                <div>
+                    <h3>Total Nodes</h3>
+                    <p id="totalNodes">0</p>
+                </div>
+
+                <div>
+                    <h3>Completed Nodes</h3>
+                    <p id="completedNodes">0</p>
+                </div>
+
+                <div>
+                    <h3>Ready to Invoice</h3>
+                    <p id="readyToInvoice">$0.00</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="work-tracker">
+            <h2>Work Tracker</h2>
+            <button id="addNodeBtn">+ Add Node</button>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Node ID</th>
+                        <th>Date Received</th>
+                        <th>Date Completed</th>
+                        <th>Hours</th>
+                        <th>Footage</th>
+                        <th>Work Status</th>
+                        <th>Billing Type</th>
+                        <th>Value</th>
+                        <th>Invoice</th>
+                    </tr>
+                </thead>
+
+                <tbody id="nodeTable">
+                    <!-- JavaScript will add rows here -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

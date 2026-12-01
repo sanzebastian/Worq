@@ -1,34 +1,40 @@
 
 const addNodeBtn = document.getElementById("addNodeBtn");
 const nodeTable = document.getElementById("nodeTable");
+const totalNodes = document.getElementById("totalNodes");
 
 addNodeBtn.addEventListener("click", addNode);
 
 function addNode() {
     // Ask the user for a node ID
-    let nodeId = prompt("Enter the Node ID:");
+    const enteredId = prompt("Enter the Node ID:");
 
-    // Stop if the user cancels or enters nothing
-    if (nodeId === null || nodeId.trim() === "") {
+    if (enteredId === null) {
         return;
     }
 
-    // Create a new table row
-    let newRow = document.createElement("tr");
+    const nodeId = enteredId.trim();
+    if (nodeId === "") {
+        return;
+    }
 
-    // Add the node ID and placeholder values
-    newRow.innerHTML = `
-        <td>${nodeId}</td>
-        <td>${new Date().toLocaleDateString()}</td>
-        <td>—</td>
-        <td>—</td>
-        <td>0</td>
-        <td>Not Started</td>
-        <td>Full Node</td>
-        <td>$0.00</td>
-        <td>Not Invoiced</td>
-    `;
+    const cellValues = [
+        nodeId,
+        new Date().toLocaleDateString(),
+        "—",
+        "—",
+        "0",
+        "Not Started",
+        "Full Node",
+        "$0.00",
+        "Not Invoiced",
+    ];
 
-    // Insert the row into the table
-    nodeTable.appendChild(newRow);
+    // Add one cell per column and display each value as plain text.
+    const newRow = nodeTable.insertRow();
+    for (const value of cellValues) {
+        newRow.insertCell().textContent = value;
+    }
+
+    totalNodes.textContent = nodeTable.rows.length;
 }

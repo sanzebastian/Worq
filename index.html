@@ -38,7 +38,8 @@
 
         <section class="work-tracker">
             <h2>Work Tracker</h2>
-            <button id="addNodeBtn">+ Add Node</button>
+            <p id="storageStatus" role="alert" hidden></p>
+            <button id="addNodeBtn" type="button">+ Add Node</button>
 
             <table>
                 <thead>
@@ -52,6 +53,7 @@
                         <th>Billing Type</th>
                         <th>Value</th>
                         <th>Invoice</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -60,6 +62,47 @@
                 </tbody>
             </table>
         </section>
+
+        <section class="work-tracker invoices">
+            <h2>Invoices</h2>
+            <p id="invoiceStatus" role="status"></p>
+            <table>
+                <thead>
+                    <tr><th>Invoice</th><th>Status</th><th>Nodes</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="invoiceTable"></tbody>
+            </table>
+        </section>
+
+        <dialog id="nodeDialog" aria-labelledby="nodeFormTitle">
+            <form id="nodeForm">
+                <h2 id="nodeFormTitle">Add Node</h2>
+
+                <label for="nodeId">Node ID</label>
+                <input id="nodeId" required>
+
+                <label for="workType">Type of Work</label>
+                <select id="workType" required>
+                    <option>Full Node</option>
+                    <option>As-built Only</option>
+                    <option>Conversion</option>
+                    <option>Hourly Work</option>
+                </select>
+
+                <div id="footageField">
+                    <label for="footage">Footage (ft)</label>
+                    <input id="footage" type="number" min="0" step="any" required>
+                </div>
+
+                <label for="dateReceived">Date Received</label>
+                <input id="dateReceived" type="date" required>
+
+                <div class="actions">
+                    <button type="submit">Save Node</button>
+                    <button id="cancelNode" type="button" class="secondary">Cancel</button>
+                </div>
+            </form>
+        </dialog>
     </main>
 
     <script src="script.js"></script>

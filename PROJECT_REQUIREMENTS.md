@@ -8,13 +8,17 @@ Worq is a COSC 1337 web application for independent HFC contractors. It tracks n
 
 | Status | Feature |
 | --- | --- |
-| Implemented | Work Overview cards and nine-column tracker. |
-| Implemented, basic browser checks passed | Add a node row using a prompted ID, today’s date, and default values. Update Total Nodes. |
-| Planned | Edit node records and manage work status. |
-| Planned | Calculate billing and update the remaining overview cards dynamically. |
-| Planned | Save records in browser storage. |
+| Implemented | Display the work tracker, Total Nodes, and Completed Nodes. |
+| Implemented, browser check pending | Add node ID, work type, and received date. Collect footage for footage-based work. Start every node as Not Started without an invoice. |
+| Implemented, browser check pending | Edit node details and work status by clicking their table values until the invoice is Sent. |
+| Implemented, browser check pending | Remove individual unlocked nodes after confirmation. |
+| Implemented, browser check pending | Delete an invoice after confirmation while preserving its nodes and completion dates for reassignment. |
+| Implemented, browser check pending | Edit nonnegative decimal Hours and Footage on any unlocked row, regardless of work type. |
+| Implemented, browser check pending | Assign completed nodes to the one Active invoice. If none exists, prompt for a unique name and suggest the next number when possible. Cancel keeps the node unchanged. Invoices move from Active to Sent to Paid. |
+| Implemented, browser check pending | Calculate each row’s value using the selected work type. Sum the rounded values of completed nodes on the Active invoice for Ready to Invoice. |
+| Implemented, browser check pending | Save nodes, invoices, and assignments in browser storage. |
 | Planned | Import and export CSV data. |
-| Planned | Organize completed work for weekly Friday invoices. |
+| Planned | Expand the invoice tracker for Friday billing and export. |
 
 ## Billing rules
 

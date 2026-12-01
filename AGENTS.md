@@ -47,22 +47,26 @@
 
 ## Current Progress
 
-- `index.html` defines the page structure, three Work Overview cards, and a nine-column node tracking table.
+- `index.html` defines the page structure, three Work Overview cards, and a node tracking table with an Actions column.
 - `style.css` styles the page, cards, button, and table. The cards stack on smaller screens.
-- `script.js` implements Add Node. It trims the ID, displays it as plain text, adds a row with the current date and default values, and updates Total Nodes. The row is lost on reload, and the other overview cards still show their initial values.
+- Add Node collects node ID, footage, type of work, and date received. Click a node value to edit it in place. Completing a node assigns it to the Active invoice or prompts for a new invoice name.
 - The GitHub repository is established.
 - Both preliminary college project submissions received 100/100.
 - Sanzebastian verified the basic Add Node flow in a browser. See `TEST_PLAN.md` for the cases and results.
+- Sanzebastian reported that the node form and invoice workflow worked in a browser. Browser storage and inline editing passed simulated checks.
 
 ## Development Roadmap
 
 1. Verify the basic Add Node flow in a browser. Completed by Sanzebastian.
 2. Implement and test the basic Add Node flow. Completed with simulated checks and a browser walkthrough of valid, canceled, and blank entries.
-3. Create editable node records, starting with Footage.
-4. Implement work status management.
-5. Implement billing calculations.
-6. Update overview cards dynamically.
-7. Save records using browser storage.
+3. Add node records through a form and edit their values in place. Implemented.
+4. Manage work status and Active, Sent, and Paid invoices. Implemented.
+
+Next, verify billing and the Active invoice total in Safari, then implement CSV import and export.
+
+5. Calculate each node’s value by work type. Implemented.
+6. Update the overview cards, including the Active invoice total. Implemented.
+7. Save nodes and invoices using browser storage. Implemented.
 8. Implement CSV import and export.
 9. Organize completed work for weekly Friday invoices.
 10. Test and prepare final project deliverables.

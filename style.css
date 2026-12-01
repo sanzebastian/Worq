@@ -92,6 +92,102 @@ button:hover {
     background-color: #1d4ed8;
 }
 
+.row-actions {
+    white-space: nowrap;
+}
+
+.row-actions button,
+.actions button {
+    margin: 0 6px 0 0;
+}
+
+button.secondary {
+    background-color: #475569;
+}
+
+dialog {
+    width: min(420px, calc(100% - 32px));
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 24px;
+    color: inherit;
+}
+
+dialog::backdrop {
+    background: rgb(20 34 56 / 45%);
+}
+
+dialog h2 {
+    margin-top: 0;
+}
+
+dialog label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+dialog input,
+dialog select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 16px;
+    font: inherit;
+}
+
+#footage,
+.cell-editor[type="number"] {
+    appearance: textfield;
+}
+
+#footage::-webkit-inner-spin-button,
+#footage::-webkit-outer-spin-button,
+.cell-editor[type="number"]::-webkit-inner-spin-button,
+.cell-editor[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.editable-value {
+    width: 100%;
+    margin: 0;
+    padding: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    border-radius: 4px;
+}
+
+.editable-value:hover {
+    background: #e0eaff;
+    text-decoration: underline;
+}
+
+.cell-editor {
+    width: 100%;
+    min-width: 80px;
+    font: inherit;
+}
+
+.cell-edit-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cell-edit-controls button {
+    margin: 0;
+    padding: 4px 8px;
+}
+
+.invoices {
+    margin-top: 20px;
+}
+
+.invoices table {
+    min-width: 400px;
+}
+
 /* Spreadsheet table */
 table {
     width: 100%;

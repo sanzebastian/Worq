@@ -22,4 +22,47 @@
 
 - Sanzebastian confirmed that adding two nodes updated Total Nodes to 2, canceling and submitting a blank ID left the rows and count unchanged, and refreshing cleared the rows.
 - Codex recorded the reported results in the project documentation.
-- Next, make the Footage field editable as the first step toward editable node records.
+
+## Editable Footage
+
+- Added a number input to each row. It starts at zero, accepts nonnegative values including decimals, and restores the last valid value when an invalid edit loses focus.
+- Each row remembers its own last valid value. Simulated checks passed. Next, run the live Footage cases in [TEST_PLAN.md](TEST_PLAN.md) before expanding editable records.
+
+## Node form and invoice tracking
+
+- Replaced the ID prompt and inline Footage control with one Add/Edit form. Footage keeps number validation and hides spinner controls. New records start as Not Started.
+- Completion records the local date and uses the current Active invoice or prompts for a new name. Cancel leaves the node unchanged. Sent and Paid invoices retain their assigned nodes and lock edits. Reopening a node on an Active invoice removes it from that invoice.
+- Simulated workflow checks passed. Next, verify the flow in a browser and add browser storage for both nodes and invoices.
+
+## Browser storage and inline editing
+
+- Sanzebastian reported the previous workflow worked and requested persistent records and direct editing.
+- Nodes and invoices are saved together in browser storage. A node stores its invoice name so its assignment survives loading the saved records.
+- The work table now opens editors in place. Escape cancels, and leaving the field or pressing Enter saves valid changes.
+- Simulated checks passed. Next, verify edits and invoice assignments across a real browser refresh, then start billing calculations.
+
+## Hourly work and Safari cancellation
+
+- Sanzebastian reported that Escape exits full-screen Safari while editing. Added a visible Cancel button so the edit can be discarded without using that shortcut.
+- Moved Type of Work before Footage and skipped footage for hourly work. Simulated checks passed. Next, verify both changes in Safari, then continue with billing.
+
+## Editing hourly time
+
+- Sanzebastian reported that Escape also exits full-screen Safari from Add Node and that hourly rows needed an Hours editor.
+- Added handling for Escape events delivered to the dialog and editable Hours for new and existing hourly rows. Simulated checks passed. Next, verify the behavior in Safari before implementing billing.
+
+## Editable quantities and billing
+
+- Sanzebastian reported the prior changes worked and clarified that both Hours and Footage should remain available after creating a row.
+- Implemented all four rates and the Ready to Invoice total. Work type selects the billable quantity. Worq rounds each node value to cents before adding it to the total.
+- Simulated checks passed. Next, verify the billing workflow in Safari, then work on CSV import and export.
+
+## Removing nodes
+
+- Added confirmed removal for nodes without an invoice or on an Active invoice. Removing a node updates browser storage, dashboard counts, and the Active invoice total.
+- Simulated checks passed. Next, verify removal and billing in Safari before starting CSV work.
+
+## Deleting invoices
+
+- Added confirmed deletion for Active, Sent, and Paid invoices. Their nodes stay Completed and become unassigned. The Assign Invoice action lets those nodes join an Active invoice while keeping their original completion dates.
+- Simulated checks passed. Next, verify invoice deletion and reassignment in Safari using sample records.

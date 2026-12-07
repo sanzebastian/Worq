@@ -83,3 +83,10 @@
 - Moved the three invoice totals above the status chart in the right sidebar. The left column now starts with the active invoice and history. Verify placement in Safari next.
 - Added automatic uppercase for new and edited node IDs at Sanzebastian’s request. Simulated checks passed. Next, verify typing and pasting in Safari.
 - Added duplicate node confirmation and automatic invoice numbering. Simulated checks passed. Next, verify both workflows in Safari.
+
+## 2026-12-01 — Use the available screen width
+
+- Sanzebastian supplied an ultrawide screenshot showing excessive side margins and a scrolling tracker.
+- Removed the shared header/main 1440px width cap. The workspace now fills the window with 16–32px side margins, preserving the existing 75/25 dashboard columns and narrow-screen stacking.
+- Lesson: a maximum width can keep a dashboard too narrow; calc() and clamp() let its width follow the window while keeping bounded margins.
+- CSS source and width calculations passed; live browser appearance remains unverified. Next: refresh both views on the wide monitor and check a narrow window, then continue the pending browser workflow checks and CSV work.

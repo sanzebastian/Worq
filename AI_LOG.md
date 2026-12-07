@@ -73,3 +73,8 @@
 - Sanzebastian requested a duplicate-node confirmation and automatic invoice numbering. Codex added both and checked case-insensitive matching and numbered history.
 
 For future entries, record what Sanzebastian contributed, what the AI proposed or generated, any suggestion that required correction, and what was learned. Record corrections when they occur.
+
+## 2026-12-01 — Wider workspace
+
+- **Sanzebastian's contribution.** Identified unused screen space and supplied a screenshot of the problem.
+- **Codex's assistance.** Traced the issue to the 1440px CSS cap, explained fluid sizing, updated the shared width rule, and checked width calculations and the diff. No JavaScript changes were needed.

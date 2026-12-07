@@ -58,7 +58,8 @@ header {
 
 .brand,
 main {
-    width: min(100% - 32px, 1440px);
+    /* Fill the window, with 16–32px of breathing room on each side. */
+    width: calc(100% - clamp(32px, 4vw, 64px));
     margin-inline: auto;
 }
 

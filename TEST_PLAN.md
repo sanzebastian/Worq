@@ -108,3 +108,10 @@ Add two nodes. Both Footage fields should start at 0.
 | Enter 0 and press Tab. | Zero is accepted. |
 
 The simulated JavaScript checks passed for these cases. Live browser verification is pending.
+
+## 2026-12-01 — Fluid workspace width
+
+- Passed source checks: header and main share the fluid width rule; the 960px stacking breakpoint remains present. No JavaScript was changed.
+- Passed calculated width checks (not browser rendering): viewport/workspace widths are 390/358, 960/921.6, 1440/1382.4, 1920/1856, and 3440/3376 pixels. Margins stay between 16 and 32 pixels per side.
+- Passed `git diff --check`.
+- Pending live browser check: refresh Work Overview and Invoices on the ultrawide monitor and confirm they fill the available width. Check the tracker Actions column with sample data. Narrow the window and confirm the sidebar stacks and wide tables scroll inside their panels.
